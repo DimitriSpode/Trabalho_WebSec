@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato — Cartilha</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,700;1,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="topo">
+        <div class="topo-marca">
+            <h1>Cartilha — Redes Sociais</h1>
+        </div>
+        <div class="controles">
+            <button id="btn-tema" type="button">Modo escuro</button>
+            <button id="btn-acessibilidade" type="button" aria-label="Aumentar fonte para leitura" aria-pressed="false">
+                <span class="material-icons" aria-hidden="true">accessibility</span>
+            </button>
+        </div>
+    </header>
+
+    <nav class="nav-principal" aria-label="Menu principal">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="content1.html">Cartilha</a></li>
+            <li><a href="seguranca.html">Gerador de Senhas</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="contato.html" class="ativo">Contato</a></li>
+        </ul>
+    </nav>
+
+    <main class="conteudo-principal">
+        <section>
+            <h2>Contato</h2>
+            <p>Envie sua mensagem pelo formulário abaixo. Em breve esta página estará totalmente funcional.</p>
+        </section>
+
+        <section>
+            <form id="form-contato" class="form-contato" action="#" method="post">
+                <div>
+                    <label for="nome">Nome:</label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+                <div>
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div>
+                    <label for="assunto">Assunto:</label>
+                    <input type="text" id="assunto" name="assunto" required>
+                </div>
+                <div>
+                    <label for="mensagem">Mensagem:</label>
+                    <textarea id="mensagem" name="mensagem" required></textarea>
+                </div>
+                <button type="submit" class="btn-primario">Enviar</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>Projeto de Curricularização — Cybersegurança.</p>
+    </footer>
+
+    <script src="js/tema.js"></script>
+    <script src="js/acessibilidade.js"></script>
+    <script src="js/contato.js"></script>
+</body>
+</html>

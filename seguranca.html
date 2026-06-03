@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Senhas — Cartilha</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,700;1,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="topo">
+        <div class="topo-marca">
+            <h1>Cartilha — Redes Sociais</h1>
+        </div>
+        <div class="controles">
+            <button id="btn-tema" type="button">Modo escuro</button>
+            <button id="btn-acessibilidade" type="button" aria-label="Aumentar fonte para leitura" aria-pressed="false">
+                <span class="material-icons" aria-hidden="true">accessibility</span>
+            </button>
+        </div>
+    </header>
+
+    <nav class="nav-principal" aria-label="Menu principal">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="content1.html">Cartilha</a></li>
+            <li><a href="seguranca.html" class="ativo">Gerador de Senhas</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+    </nav>
+
+    <main class="conteudo-principal">
+        <section>
+            <h2>Gerador de senhas fortes</h2>
+            <p>
+                O fascículo recomenda criar senhas fortes e ativar verificação em duas etapas. Use esta
+                ferramenta para gerar uma sugestão aleatória com letras, números e caracteres especiais.
+            </p>
+        </section>
+
+        <section class="gerador-senha" aria-labelledby="titulo-gerador">
+            <h3 id="titulo-gerador">Gerar nova senha</h3>
+            <label for="tamanho-senha">Tamanho da senha:</label>
+            <select id="tamanho-senha">
+                <option value="12">12 caracteres</option>
+                <option value="16" selected>16 caracteres</option>
+                <option value="20">20 caracteres</option>
+            </select>
+
+            <p id="senha-gerada" class="senha-vazia" aria-live="polite"></p>
+
+            <div class="gerador-botoes">
+                <button id="btn-gerar" type="button" class="btn-primario">Gerar senha</button>
+                <button id="btn-copiar" type="button" class="btn-copiar-icone" aria-label="Copiar senha gerada">
+                    <img id="icone-copiar" src="assets/icon_copy_preto.png" alt="" width="30" height="30">
+                    <span>Copiar</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>Projeto de Curricularização — Cybersegurança.</p>
+    </footer>
+
+    <script src="js/tema.js"></script>
+    <script src="js/acessibilidade.js"></script>
+    <script src="js/gerador-senha.js"></script>
+</body>
+</html>

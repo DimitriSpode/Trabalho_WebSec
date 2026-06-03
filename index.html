@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartilha de Segurança — Redes Sociais</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,700;1,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="topo">
+        <div class="topo-marca">
+            <h1>Cartilha — Redes Sociais</h1>
+        </div>
+        <div class="controles">
+            <button id="btn-tema" type="button">Modo escuro</button>
+            <button id="btn-acessibilidade" type="button" aria-label="Aumentar fonte para leitura" aria-pressed="false">
+                <span class="material-icons" aria-hidden="true">accessibility</span>
+            </button>
+        </div>
+    </header>
+
+    <nav class="nav-principal" aria-label="Menu principal">
+        <ul>
+            <li><a href="index.html" class="ativo">Home</a></li>
+            <li><a href="content1.html">Cartilha</a></li>
+            <li><a href="seguranca.html">Gerador de Senhas</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+    </nav>
+
+    <main class="conteudo-principal">
+        <section class="hero-cartilha">
+            <img src="assets/redessociais_banner_index.png" alt="Cartilha Redes Sociais — Curta com moderação">
+            <div>
+                <h2 class="titulo-cartilha">
+                    <span class="titulo-linha">Curta com</span>
+                    <span class="titulo-linha">moderação</span>
+                </h2>
+                <p>
+                    Para usar as redes sociais com segurança é importante tomar cuidados para não
+                    se expor em excesso ou cair em golpes. Veja aqui como se proteger.
+                </p>
+                <p>
+                    Este site apresenta digitalmente o fascículo <strong>Redes Sociais</strong> da
+                    Cartilha de Segurança para a Internet, produzido pelo CERT.br (fevereiro/2023).
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Explore o conteúdo</h2>
+            <p class="cards-intro">Leitura contínua em formato de cartilha — comece pelo início e siga até o final.</p>
+            <div class="cards-grid">
+                <a href="content1.html" class="card-link card-link-destaque">
+                    <h3>Ler a cartilha completa</h3>
+                    <p>Cuidados essenciais, reputação online e dicas do fascículo Redes Sociais (CERT.br).</p>
+                </a>
+                <a href="seguranca.html" class="card-link">
+                    <h3>Gerador de senhas</h3>
+                    <p>Ferramenta interativa para criar senhas fortes, conforme recomenda o fascículo.</p>
+                </a>
+            </div>
+        </section>
+
+        <section>
+            <h2>Fonte oficial</h2>
+            <p>
+                Conteúdo baseado no fascículo disponível em
+                <a href="https://cartilha.cert.br/" target="_blank" rel="noopener noreferrer">cartilha.cert.br</a>.
+                Consulte também o portal
+                <a href="https://internetsegura.br/" target="_blank" rel="noopener noreferrer">Internet Segura</a>
+                para materiais educativos.
+            </p>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>Projeto de Curricularização — Cybersegurança. Conteúdo: CERT.br / NIC.br.</p>
+    </footer>
+
+    <script src="js/tema.js"></script>
+    <script src="js/acessibilidade.js"></script>
+</body>
+</html>
