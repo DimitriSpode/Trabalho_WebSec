@@ -2,9 +2,9 @@ var btnAcessibilidade = document.getElementById("btn-acessibilidade");
 
 function aplicarFonteAmpliada(ampliada) {
     if (ampliada) {
-        document.body.classList.add("fonte-ampliada");
+        document.documentElement.classList.add("fonte-ampliada");
     } else {
-        document.body.classList.remove("fonte-ampliada");
+        document.documentElement.classList.remove("fonte-ampliada");
     }
     if (btnAcessibilidade) {
         btnAcessibilidade.setAttribute("aria-pressed", ampliada ? "true" : "false");
@@ -17,7 +17,7 @@ if (localStorage.getItem("fonteAmpliada") === "sim") {
 
 if (btnAcessibilidade) {
     btnAcessibilidade.addEventListener("click", function () {
-        var ampliada = !document.body.classList.contains("fonte-ampliada");
+        var ampliada = !document.documentElement.classList.contains("fonte-ampliada");
         aplicarFonteAmpliada(ampliada);
         localStorage.setItem("fonteAmpliada", ampliada ? "sim" : "nao");
     });

@@ -14,7 +14,7 @@ function embaralharArray(lista) {
         var j = Math.floor(Math.random() * (i + 1));
         var temporario = lista[i];
         lista[i] = lista[j];
-        lista[j] = temporario;
+        lista[j] = temporario;  
     }
     return lista;
 }
