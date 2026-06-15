@@ -25,7 +25,9 @@
     --fonte-cartilha: "Poppins", sans-serif;
     --tamanho-fonte: 16px;
     --layout-largura: 1100px;
-    --layout-pad-lateral: max(1.5rem, calc((100% - var(--layout-largura)) / 2 + 1.5rem));
+    --layout-pad-interno: 1.5rem;
+    --layout-margem-lateral: max(var(--layout-pad-interno), calc((100vw - var(--layout-largura)) / 2));
+    --texto-largura-max: 68ch;
 }
 
 body.tema-escuro {
@@ -50,6 +52,7 @@ body.tema-escuro {
 
 html {
     font-size: var(--tamanho-fonte);
+    overflow-x: clip;
 }
 
 html.fonte-ampliada {
@@ -64,12 +67,32 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+li,
+a,
+label,
+button {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+p,
+li {
+    max-width: var(--texto-largura-max);
+    text-wrap: pretty;
 }
 
 .topo {
     background-color: var(--cor-topo);
     color: var(--cor-topo-texto);
-    padding: 1rem var(--layout-pad-lateral);
+    padding: 1rem var(--layout-margem-lateral);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -77,6 +100,7 @@ body {
     gap: 1rem;
     border-bottom: 1px solid var(--cor-borda);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    max-width: 100%;
 }
 
 .topo-marca {
@@ -135,7 +159,7 @@ body {
     flex-wrap: wrap;
     gap: 0.25rem;
     margin: 0;
-    padding: 0.5rem var(--layout-pad-lateral);
+    padding: 0.5rem var(--layout-margem-lateral);
     width: 100%;
     box-sizing: border-box;
 }
@@ -165,7 +189,7 @@ body {
     flex: 1;
     max-width: var(--layout-largura);
     margin: 0 auto;
-    padding: 2rem var(--layout-pad-lateral);
+    padding: 2rem var(--layout-pad-interno);
     width: 100%;
     box-sizing: border-box;
 }
@@ -219,12 +243,15 @@ section ul {
     font-style: italic;
     text-transform: uppercase;
     color: var(--cor-cartilha);
-    line-height: 1.1;
+    line-height: 1.15;
     letter-spacing: -0.02em;
-    font-size: clamp(1.35rem, 4vw, 2.25rem);
+    font-size: clamp(1.35rem, 2.4vw, 2.25rem);
     margin-bottom: 1rem;
     border: none;
     padding: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
 }
 
 .titulo-cartilha .titulo-linha {
@@ -232,13 +259,13 @@ section ul {
 }
 
 .titulo-cartilha--menor {
-    font-size: clamp(1.1rem, 3.2vw, 1.85rem);
+    font-size: clamp(1.1rem, 2vw, 1.85rem);
 }
 
 /* [ titulo ou imagem | descricao ] — colunas 50/50 com respiro interno */
 .bloco-cartilha {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0;
     align-items: stretch;
     background-color: var(--cor-superficie);
@@ -247,6 +274,7 @@ section ul {
     padding: 0;
     margin-bottom: 1.5rem;
     overflow: hidden;
+    max-width: 100%;
 }
 
 .bloco-cartilha--invertido .bloco-lateral {
@@ -308,6 +336,7 @@ section ul {
 .cta-continuar p {
     margin-bottom: 1rem;
     color: var(--cor-texto-suave);
+    max-width: none;
 }
 
 .cta-continuar .btn-primario {
@@ -331,6 +360,7 @@ section ul {
 .bloco-conteudo li {
     color: var(--cor-texto);
     margin-bottom: 0.75rem;
+    max-width: none;
 }
 
 .bloco-conteudo ul {
@@ -347,7 +377,7 @@ section ul {
 
 .hero-cartilha {
     display: grid;
-    grid-template-columns: minmax(200px, 360px) 1fr;
+    grid-template-columns: minmax(180px, 320px) minmax(0, 1fr);
     gap: 2rem;
     align-items: center;
     background-color: var(--cor-superficie);
@@ -355,6 +385,7 @@ section ul {
     border-radius: 12px;
     padding: 2rem;
     margin-bottom: 2rem;
+    max-width: 100%;
 }
 
 .hero-cartilha img {
@@ -373,8 +404,15 @@ section ul {
 
 .cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
     gap: 1.5rem;
+    max-width: 100%;
+}
+
+@media (min-width: 720px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 .card-link-destaque {
@@ -405,6 +443,7 @@ section ul {
 .card-link p {
     color: var(--cor-texto-suave);
     font-size: 0.95rem;
+    max-width: none;
 }
 
 article.dica {
@@ -612,14 +651,42 @@ article.dica h3 {
 .rodape {
     background-color: var(--cor-superficie);
     border-top: 1px solid var(--cor-borda);
-    padding: 1.5rem;
+    padding: 1.5rem var(--layout-margem-lateral);
     text-align: center;
     font-size: 0.875rem;
     color: var(--cor-texto-suave);
 }
 
+.rodape p {
+    max-width: var(--layout-largura);
+    margin-left: auto;
+    margin-right: auto;
+}
+
 .rodape a {
     color: var(--cor-destaque);
+}
+
+@media (max-width: 900px) {
+    html.fonte-ampliada .bloco-cartilha,
+    html.fonte-ampliada .hero-cartilha {
+        grid-template-columns: 1fr;
+    }
+
+    html.fonte-ampliada .bloco-lateral {
+        border-right: none;
+        border-bottom: 1px solid var(--cor-borda);
+    }
+
+    html.fonte-ampliada .bloco-cartilha--invertido .bloco-lateral {
+        order: 1;
+        border-left: none;
+        border-bottom: 1px solid var(--cor-borda);
+    }
+
+    html.fonte-ampliada .bloco-cartilha--invertido .bloco-conteudo {
+        order: 2;
+    }
 }
 
 @media (max-width: 768px) {
